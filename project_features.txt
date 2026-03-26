@@ -1,0 +1,127 @@
+FinBuddy AI - Project Overview and Features
+==========================================
+
+Project Name: FinBuddy AI
+Subtitle: Your Personal Finance Mentor
+Event: ET AI Hackathon 2026 | Problem Statement 9: AI Money Mentor
+
+OVERVIEW
+--------
+FinBuddy AI is a free, browser-based personal finance application designed specifically for India's 14 crore+ retail investors. The app provides clear, actionable financial guidance without requiring any app downloads, user logins, or complex financial jargon. It runs entirely in the browser and offers personalized money management tools powered by simple AI logic.
+
+KEY FEATURES
+------------
+
+1. MONEY HEALTH SCORE CALCULATOR
+   - Analyzes your monthly financial situation across 4 key dimensions
+   - Inputs: Monthly income, expenses, savings, investments, and debt payments
+   - Outputs: Score out of 100 with detailed breakdown
+   - Provides personalized alerts for financial issues
+   - Offers AI-generated suggestions for improvement
+   - Includes visual pie chart showing expense breakdown
+
+2. SIP (Systematic Investment Plan) PLANNER
+   - Calculates future value of regular monthly investments
+   - Uses compound interest formula for accurate projections
+   - Inputs: Monthly SIP amount, expected annual return rate, investment duration
+   - Outputs: Total invested amount, estimated returns, final value, and growth multiplier
+   - Displays interactive line chart showing investment growth over time
+   - Provides personalized tips based on your SIP parameters
+
+3. GOAL-BASED FINANCIAL PLANNER
+   - Helps plan for specific financial goals (car, house, education, vacation, retirement, emergency fund)
+   - Calculates monthly savings needed to achieve targets
+   - Considers compound interest and existing savings
+   - Inputs: Target amount, time horizon, expected return rate, already saved amount
+   - Outputs: Monthly savings required, total investment needed, expected returns
+   - Shows target achievement date
+
+4. AI FINANCIAL CHATBOT
+   - Answers common financial questions in simple, plain language
+   - Covers topics like SIP, emergency funds, 50-30-20 rule, mutual funds, stocks, bonds, etc.
+   - Includes quick question buttons for instant answers
+   - Supports free-form questions with intelligent responses
+   - Knowledge base covers basic to intermediate financial concepts
+
+5. VISUAL DASHBOARD INTERFACE
+   - Clean, modern tabbed interface
+   - Responsive design that works on desktop and mobile
+   - Interactive charts and graphs using Chart.js
+   - Real-time calculations and instant feedback
+   - Color-coded alerts and suggestions
+
+TECHNICAL DETAILS
+-----------------
+
+Technology Stack:
+- Frontend: HTML5, CSS3, Vanilla JavaScript
+- Charts: Chart.js library (loaded via CDN)
+- AI: Rule-based knowledge base (can be upgraded to API-based AI)
+- Backend: None required - fully client-side application
+- Dependencies: Zero external dependencies for core functionality
+
+Project Structure:
+finbuddy-ai/
+├── index.html     # Main UI with all tabs and forms
+├── style.css      # Modern styling and responsive design
+├── app.js         # Complete application logic and calculations
+├── README.md      # Project documentation
+└── project_features.txt  # This file
+
+Key Algorithms:
+- Financial Health Score: Weighted scoring system based on savings rate, investment rate, debt ratio, and emergency fund adequacy
+- SIP Calculation: Standard compound interest formula FV = P × [((1+r)^n - 1) / r]
+- Goal Planning: Present value of annuity formula for monthly payment calculation
+- AI Chatbot: Keyword-based response system with fallback intelligent replies
+
+HOW TO USE
+----------
+
+1. Setup:
+   - Download or clone the project folder
+   - Open index.html in any modern web browser (Chrome, Firefox, Safari, Edge)
+   - No installation or server required
+
+2. Money Health Check:
+   - Fill in your monthly income, expenses, savings, investments, and EMI
+   - Click "Calculate My Score" to get your financial health assessment
+   - Review alerts, suggestions, and the expense breakdown chart
+
+3. SIP Planning:
+   - Enter monthly investment amount, expected return rate, and time period
+   - Click "Calculate Returns" to see future value projections
+   - Study the growth chart to understand compounding effects
+
+4. Goal Planning:
+   - Select your financial goal (car, house, education, etc.)
+   - Enter target amount, time frame, return rate, and existing savings
+   - Click "Plan My Goal" to get your monthly savings requirement
+
+5. AI Chatbot:
+   - Click on quick question buttons for instant answers
+   - Type your own questions in the chat input
+   - Get personalized financial advice and explanations
+
+TARGET AUDIENCE
+---------------
+- First-time investors in India
+- Young professionals building financial knowledge
+- Individuals wanting to track and improve their financial health
+- People seeking guidance on SIP investments and goal planning
+- Anyone looking for simple, jargon-free financial tools
+
+FUTURE ENHANCEMENTS
+-------------------
+- Integration with real AI APIs (Gemini, OpenAI) for advanced chatbot
+- User account system for saving financial profiles
+- Integration with Indian mutual fund APIs for real-time data
+- Mobile app versions (React Native, Flutter)
+- Multi-language support for regional languages
+- Advanced financial planning features (tax optimization, retirement planning)
+
+CONTACT & CONTRIBUTION
+---------------------
+This project was created for the ET AI Hackathon 2026.
+For questions or contributions, please refer to the README.md file.
+
+Built with ❤️ for India's financial literacy mission.

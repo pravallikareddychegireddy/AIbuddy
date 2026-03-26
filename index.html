@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinBuddy AI – Your Personal Finance Mentor</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">💰 FinBuddy <span>AI</span></div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="sip">SIP Planner</button>
+      <button class="tab-btn" data-tab="goals">Goal Planner</button>
+      <button class="tab-btn" data-tab="chatbot">AI Mentor</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- ===== DASHBOARD TAB ===== -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="section-title">
+        <h2>Your Money Health Check</h2>
+        <p>Fill in your monthly financials to get your personalized score and suggestions.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Input Form -->
+        <div class="card input-card">
+          <h3>📋 Financial Details</h3>
+          <div class="form-group">
+            <label>Monthly Income (₹)</label>
+            <input type="number" id="income" placeholder="e.g. 50000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Monthly Expenses (₹)</label>
+            <input type="number" id="expenses" placeholder="e.g. 35000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Current Savings / Emergency Fund (₹)</label>
+            <input type="number" id="savings" placeholder="e.g. 60000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Monthly Investment / SIP (₹)</label>
+            <input type="number" id="investment" placeholder="e.g. 5000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Monthly EMI / Debt Payments (₹)</label>
+            <input type="number" id="emi" placeholder="e.g. 5000" min="0" />
+          </div>
+          <button class="btn-primary" onclick="calculateHealthScore()">Calculate My Score</button>
+        </div>
+
+        <!-- Score Card -->
+        <div class="card score-card" id="score-card" style="display:none;">
+          <h3>🏆 Money Health Score</h3>
+          <div class="score-circle-wrap">
+            <div class="score-circle" id="score-circle">
+              <span id="score-value">0</span>
+              <small>/100</small>
+            </div>
+            <div class="score-label" id="score-label">Calculating...</div>
+          </div>
+          <div class="score-breakdown" id="score-breakdown"></div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div id="alerts-section" style="display:none;">
+        <h3 class="section-sub">⚠️ Smart Alerts</h3>
+        <div id="alerts-container" class="alerts-container"></div>
+      </div>
+
+      <!-- Suggestions -->
+      <div id="suggestions-section" style="display:none;">
+        <h3 class="section-sub">💡 AI Suggestions</h3>
+        <div id="suggestions-container" class="suggestions-container"></div>
+      </div>
+
+      <!-- Mini Chart -->
+      <div id="chart-section" class="card" style="display:none; margin-top:24px;">
+        <h3>📊 Your Money Breakdown</h3>
+        <div class="chart-wrap">
+          <canvas id="breakdownChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SIP PLANNER TAB ===== -->
+    <section id="tab-sip" class="tab-content">
+      <div class="section-title">
+        <h2>SIP Planner</h2>
+        <p>Calculate how your monthly investments grow over time using compound interest.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>📈 SIP Calculator</h3>
+          <div class="form-group">
+            <label>Monthly SIP Amount (₹)</label>
+            <input type="number" id="sip-amount" placeholder="e.g. 5000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Expected Annual Return (%)</label>
+            <input type="number" id="sip-rate" placeholder="e.g. 12" min="0" max="50" />
+          </div>
+          <div class="form-group">
+            <label>Investment Duration (Years)</label>
+            <input type="number" id="sip-years" placeholder="e.g. 10" min="1" max="40" />
+          </div>
+          <button class="btn-primary" onclick="calculateSIP()">Calculate Returns</button>
+        </div>
+
+        <div class="card" id="sip-result" style="display:none;">
+          <h3>🎯 SIP Results</h3>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label">Amount Invested</span>
+              <span class="result-value" id="sip-invested">₹0</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label">Estimated Returns</span>
+              <span class="result-value" id="sip-returns">₹0</span>
+            </div>
+            <div class="result-item accent">
+              <span class="result-label">Total Value</span>
+              <span class="result-value" id="sip-total">₹0</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Wealth Gained</span>
+              <span class="result-value" id="sip-gain">0x</span>
+            </div>
+          </div>
+          <p class="sip-tip" id="sip-tip"></p>
+        </div>
+      </div>
+
+      <div class="card" id="sip-chart-card" style="display:none; margin-top:24px;">
+        <h3>📊 Growth Over Time</h3>
+        <div class="chart-wrap">
+          <canvas id="sipChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GOAL PLANNER TAB ===== -->
+    <section id="tab-goals" class="tab-content">
+      <div class="section-title">
+        <h2>Goal-Based Planner</h2>
+        <p>Pick a financial goal and find out exactly how much to save each month.</p>
+      </div>
+
+      <div class="goal-selector">
+        <button class="goal-btn active" data-goal="car" onclick="selectGoal(this, 'car')">🚗 Buy a Car</button>
+        <button class="goal-btn" data-goal="house" onclick="selectGoal(this, 'house')">🏠 Buy a House</button>
+        <button class="goal-btn" data-goal="education" onclick="selectGoal(this, 'education')">🎓 Education</button>
+        <button class="goal-btn" data-goal="vacation" onclick="selectGoal(this, 'vacation')">✈️ Vacation</button>
+        <button class="goal-btn" data-goal="retirement" onclick="selectGoal(this, 'retirement')">👴 Retirement</button>
+        <button class="goal-btn" data-goal="emergency" onclick="selectGoal(this, 'emergency')">🛡️ Emergency Fund</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3 id="goal-title">🚗 Car Purchase Plan</h3>
+          <div class="form-group">
+            <label id="goal-amount-label">Target Amount (₹)</label>
+            <input type="number" id="goal-amount" placeholder="e.g. 800000" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Time to Achieve (Years)</label>
+            <input type="number" id="goal-years" placeholder="e.g. 3" min="1" max="40" />
+          </div>
+          <div class="form-group">
+            <label>Expected Annual Return (%)</label>
+            <input type="number" id="goal-rate" value="10" min="0" max="30" />
+          </div>
+          <div class="form-group">
+            <label>Already Saved (₹)</label>
+            <input type="number" id="goal-saved" placeholder="e.g. 50000" min="0" value="0" />
+          </div>
+          <button class="btn-primary" onclick="calculateGoal()">Plan My Goal</button>
+        </div>
+
+        <div class="card" id="goal-result" style="display:none;">
+          <h3>📋 Your Goal Plan</h3>
+          <div class="result-grid">
+            <div class="result-item accent">
+              <span class="result-label">Monthly Savings Needed</span>
+              <span class="result-value" id="goal-monthly">₹0</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Total You'll Invest</span>
+              <span class="result-value" id="goal-total-invest">₹0</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label">Returns Earned</span>
+              <span class="result-value" id="goal-returns-earned">₹0</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Goal Achievable By</span>
+              <span class="result-value" id="goal-date">-</span>
+            </div>
+          </div>
+          <p class="sip-tip" id="goal-tip"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHATBOT TAB ===== -->
+    <section id="tab-chatbot" class="tab-content">
+      <div class="section-title">
+        <h2>AI Finance Mentor</h2>
+        <p>Ask me anything about personal finance, investments, or savings in simple language.</p>
+      </div>
+
+      <div class="chat-container card">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg bot">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-bubble">
+              Namaste! I'm FinBuddy, your personal AI finance mentor. Ask me anything about saving, investing, SIPs, mutual funds, or financial planning. I'll explain it in simple language! 😊
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-questions">
+          <span>Quick questions:</span>
+          <button onclick="askQuestion('What is SIP?')">What is SIP?</button>
+          <button onclick="askQuestion('How much emergency fund should I have?')">Emergency Fund?</button>
+          <button onclick="askQuestion('What is the 50-30-20 rule?')">50-30-20 Rule?</button>
+          <button onclick="askQuestion('How to start investing in mutual funds?')">Mutual Funds?</button>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask a finance question..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button class="btn-primary" onclick="sendMessage()">Send ➤</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>FinBuddy AI — ET AI Hackathon 2026 | Built for India's 14 crore+ investors 🇮🇳</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
